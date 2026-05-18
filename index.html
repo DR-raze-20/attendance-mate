@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="AttendanceMate - Smart attendance calculator and predictor for students. Calculate current attendance, bunkable classes, and predict future attendance with schedules.">
+    <meta name="author" content="Dr-Raze">
+    <title>AttendanceMate - Smart Attendance Calculator</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%234F46E5'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.35em' font-size='70' fill='white' font-weight='bold'%3E%%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 AttendanceMate</h1>
+            <p class="tagline">Smart attendance tracker & calculator</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('current')">Current Calculator</button>
+            <button class="tab-btn" onclick="switchTab('future')">Future Predictor</button>
+        </div>
+
+        <!-- ========== CURRENT CALCULATOR TAB ========== -->
+        <div id="currentTab" class="tab-content active">
+            <div class="card">
+                <div class="input-group">
+                    <label for="totalClasses">📚 Total Classes Held</label>
+                    <input type="number" id="totalClasses" placeholder="e.g., 100">
+                </div>
+
+                <div class="input-group">
+                    <label for="attendedClasses">✅ Classes Attended</label>
+                    <input type="number" id="attendedClasses" placeholder="e.g., 75">
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="calculateCurrent()">Calculate Attendance</button>
+                    <button class="btn btn-secondary" onclick="resetCurrent()">Reset</button>
+                </div>
+
+                <div id="currentResult" class="result-card">
+                    <!-- Results appear here dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== FUTURE PREDICTOR TAB ========== -->
+        <div id="futureTab" class="tab-content">
+            <div class="card">
+                <h3>📊 Current Status</h3>
+                <div class="input-group">
+                    <label for="currentTotal">Current Total Classes</label>
+                    <input type="number" id="currentTotal" placeholder="e.g., 100">
+                </div>
+                <div class="input-group">
+                    <label for="currentAttended">Current Classes Attended</label>
+                    <input type="number" id="currentAttended" placeholder="e.g., 75">
+                </div>
+
+                <hr>
+
+                <h3>📅 Schedule (Classes Per Day)</h3>
+                <div class="schedule-grid">
+                    <div class="schedule-item">
+                        <label>Monday</label>
+                        <input type="number" id="mon" value="0" min="0">
+                    </div>
+                    <div class="schedule-item">
+                        <label>Tuesday</label>
+                        <input type="number" id="tue" value="0" min="0">
+                    </div>
+                    <div class="schedule-item">
+                        <label>Wednesday</label>
+                        <input type="number" id="wed" value="0" min="0">
+                    </div>
+                    <div class="schedule-item">
+                        <label>Thursday</label>
+                        <input type="number" id="thu" value="0" min="0">
+                    </div>
+                    <div class="schedule-item">
+                        <label>Friday</label>
+                        <input type="number" id="fri" value="0" min="0">
+                    </div>
+                    <div class="schedule-item">
+                        <label>Saturday</label>
+                        <input type="number" id="sat" value="0" min="0">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="targetDate">🎯 Target End Date</label>
+                    <input type="date" id="targetDate">
+                </div>
+
+                <div class="input-group">
+                    <label for="holidays">🏖️ Holidays / Off Days (Total)</label>
+                    <input type="number" id="holidays" min="0" placeholder="e.g., 5">
+                </div>
+
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" id="oddSaturdayOff"> Odd Saturdays are holidays
+                    </label>
+                </div>
+
+                <div class="input-group">
+                    <label for="skipFuture">⏭️ How many future classes will you skip?</label>
+                    <input type="number" id="skipFuture" min="0" placeholder="Enter number to skip">
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="calculateFuture()">Predict Future Attendance</button>
+                    <button class="btn btn-secondary" onclick="resetFuture()">Reset</button>
+                </div>
+
+                <div id="futureResult" class="result-card">
+                    <!-- Results appear here dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 Dr-Raze. All rights reserved.</p>
+            <p>Contact: <a href="https://www.linkedin.com/in/drraze" target="_blank" rel="noopener noreferrer">linkedin.com/in/drraze</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
